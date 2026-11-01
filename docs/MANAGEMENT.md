@@ -121,6 +121,6 @@ There are deliberately **no per-game CSS/JS escape hatches**. Behaviour games us
 
 ### Other repo landmarks
 
-- `standing.md` — a maintained ranking of active top-level games by implementation scale/complexity; useful for gauging how large/mature a given project is before diving in.
+- `standing.md` — a maintained ranking of active top-level games by playability: onboarding, meaningful decisions, a satisfying loop, usable controls, and recovery. Each entry records the next player-facing milestone and evidence gaps; code size and engineering volume do not determine standing.
 - `archive/` — retired/prototype projects, excluded from the workspace and from workspace-wide scripts. Four of them (`fracture`, `god_manager`, `nft_adventurers`, `quiteville`) are still their own git repos and are gitignored here so they don't become broken gitlinks.
 - `web/shared.css` — shared stylesheet copied into `Release/` by `build_all_webgl.ps1` for the catalog page and each game's `index.html`, alongside `bug-report.css`/`bug-report.js`.
