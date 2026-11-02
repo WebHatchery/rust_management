@@ -76,15 +76,14 @@ Management-only references use workspace-root paths in code spans.
   features or a milestone. Keep each slice buildable; never commit broken or
   exploratory code merely for cadence. Use proportionate
   [validation](CODE_STANDARDS.md#83-validation), not a full suite/publish per slice.
-- Review status, full and staged diffs. Commit all required code, tests, data,
-  docs, and artifacts for the slice. Preserve pre-existing/user/concurrent work;
-  include it only with clear ownership/authorization and when it belongs to the
-  slice. Report inseparable overlaps instead of overwriting or staging another
-  task. Never omit required files just to obtain a passing commit.
+- Review status, full and staged diffs. When committing, commit **all** changed
+  and untracked files in the repository, regardless of who or which task
+  touched them; never leave files out of a commit. Do not overwrite or revert
+  other work to make a commit; mention unrelated changes in the commit body.
 - Work on `master` unless the user requests a branch. Committing authorizes no push or external publication.
 - Use a present-tense subject in the game's voice with a clear `(technical tag)`,
   an honest explanatory body with verification, and AI co-authorship. No
   Conventional-Commits prefixes or forced metaphors for mechanical changes.
   Read `mytherra` or `stellar_legacy` history before the first commit in a new game.
-- Finish with no task-owned changes uncommitted. Check `git status --short` and
-  report hashes, checks, preserved unrelated changes, and blockers honestly.
+- Finish with nothing uncommitted. Check `git status --short` is clean and
+  report hashes, checks, and blockers honestly.

@@ -6,8 +6,8 @@
 2. Read the game README/GDD and `PROJECT_AGENTS.md` if present, then `AGENTS.md`.
    Load its task-triggered references before the relevant work, not the entire
    documentation set on every turn.
-3. Inspect branch, status, and diffs; preserve existing/concurrent work. Follow
-   [05_GIT_COLLABORATION.md](05_GIT_COLLABORATION.md) for ownership and commit cadence.
+3. Inspect branch, status, and diffs; never revert others' work. Follow
+   [05_GIT_COLLABORATION.md](05_GIT_COLLABORATION.md) for commit scope and cadence.
    Agents stay on `master` unless the user requests a branch; coordinate updates
    to the branch without overwriting active edits.
 

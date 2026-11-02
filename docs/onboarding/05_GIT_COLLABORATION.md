@@ -30,8 +30,8 @@ management/toolkit prerequisite -> dependent game -> catalog-wide sync
 ## Commit scope and message style
 
 Commit each small, coherent, buildable feature slice after review and validation,
-before starting the next; do not accumulate multiple major features. Preserve
-user/concurrent work and commit the complete authorized slice as required by
+before starting the next; do not accumulate multiple major features. Commit all
+changed and untracked files, regardless of who touched them, as required by
 [../AGENTS.md](../AGENTS.md#commits). Never commit broken code for cadence.
 
 [CODE_STANDARDS.md section 8.3](../CODE_STANDARDS.md#83-validation) defines focused
