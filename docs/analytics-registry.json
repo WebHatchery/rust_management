@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "endpoint": "https://webhatchery.au/game_analytics/api/v1/events",
+  "games": [
+    {
+      "folder": "alchemy_tower",
+      "slug": "alchemy_tower",
+      "display_name": "Alchemy Tower",
+      "write_key": "hs-12fe11445f8249f95d0d0be81d3b8666442bb16cd6355222"
+    },
+    {
+      "folder": "apartment",
+      "slug": "apartment",
+      "display_name": "Second Story",
+      "write_key": "hs-104068c64d12fee6d20c58255f04614d40ecea38c0cb97ba"
+    },
+    {
+      "folder": "auction_game",
+      "slug": "auction_game",
+      "display_name": "Auction House Tycoon",
+      "write_key": "hs-a95d5d63e87fead089b2275b6f557e1e67b79588844752a6"
+    },
+    {
+      "folder": "biofoundry",
+      "slug": "biofoundry",
+      "display_name": "Biofoundry",
+      "write_key": "hs-88dbfbccecdccd8d336b7b13f282051aee2256ade3512e44"
+    },
+    {
+      "folder": "carriage_run",
+      "slug": "carriage_run",
+      "display_name": "Carriage Run",
+      "write_key": "hs-5a7cd2c1cb1a06b5c99cb2f35bb8e923c08aa62e860b4ac2"
+    },
+    {
+      "folder": "cultivation",
+      "slug": "cultivation",
+      "display_name": "Heavenly Mandate",
+      "write_key": "hs-b9166aa8398ef5197e09d880ec3c74f6941e5d0abecae7d5"
+    },
+    {
+      "folder": "daemon_directorate",
+      "slug": "daemon_directorate",
+      "display_name": "Daemon Directorate",
+      "write_key": "hs-2f15bf84ef878b9998b156cef53a2e5587d8fea16a9abd48"
+    },
+    {
+      "folder": "dragons_den",
+      "slug": "dragons_den",
+      "display_name": "Dragon's Den",
+      "write_key": "hs-283bbbd07589d3d0fd42418df1f80fbc0520aadf2ea2fec3"
+    },
+    {
+      "folder": "dragons_hoard",
+      "slug": "dragons_hoard",
+      "display_name": "Dragon's Hoard",
+      "write_key": "hs-a8d8ae2feacba3920ef692e753735c6c0b20ef07b5255e6d"
+    },
+    {
+      "folder": "dungeon_core",
+      "slug": "dungeon_core",
+      "display_name": "Dungeon Core",
+      "write_key": "hs-eace6e8d4d2bc8c4e4f07dd0e4f5131ef3eec4bcde9101e3"
+    },
+    {
+      "folder": "dungeon_manager",
+      "slug": "dungeon_manager",
+      "display_name": "Deep Dominion",
+      "write_key": "hs-80c5dc1972a8f5996ff7496e9b433dfbee7a94a0c692c242"
+    },
+    {
+      "folder": "eclipse_heart",
+      "slug": "eclipse_heart",
+      "display_name": "Eclipse Heart",
+      "write_key": "hs-d406e9633d90ffb5dfecc28c52f9762896b7a0633c047d70"
+    },
+    {
+      "folder": "feast_frenzy",
+      "slug": "feast_frenzy",
+      "display_name": "Feast Frenzy",
+      "write_key": "hs-ffe1a0153e67f3adc0cb9b6f8eb46b5cfb10cb052c545785"
+    },
+    {
+      "folder": "finallanding",
+      "slug": "finallanding",
+      "display_name": "The Final Landing",
+      "write_key": "hs-02cbdb391105aafc9eec2000d0878e85735a28f97d21631a"
+    },
+    {
+      "folder": "frontier",
+      "slug": "frontier",
+      "display_name": "Frontier Kingdom",
+      "write_key": "hs-f24e520e670585b5c0b18b069f5dc8a0f986bbf96c9398a5"
+    },
+    {
+      "folder": "hatchspire",
+      "slug": "hatchspire",
+      "display_name": "Hatchspire",
+      "write_key": "hs-c49248218ff31e8073642cc2511ac351db013520a9aa93a7"
+    },
+    {
+      "folder": "idle_hands",
+      "slug": "idle_hands",
+      "display_name": "Idle Hands",
+      "write_key": "hs-e46aaf166a560d8380e3dd829631afdafa4085065bd3454f"
+    },
+    {
+      "folder": "iron_fauna",
+      "slug": "iron_fauna",
+      "display_name": "IRON FAUNA",
+      "write_key": "hs-583659bdd8efc33402ddafc00dab576d586a27fd6f46f459"
+    },
+    {
+      "folder": "kaiju_sim",
+      "slug": "kaiju_sim",
+      "display_name": "Kaiju Breeding Simulator",
+      "write_key": "hs-2ff221243ef944cf37ef1adc1da6ea152fc06fef5518d7cf"
+    },
+    {
+      "folder": "kestrum",
+      "slug": "kestrum",
+      "display_name": "Kestrum",
+      "write_key": "hs-42ba2008ed2dd740a5e366f63f7756e417e0a540361fda87"
+    },
+    {
+      "folder": "last_assembly",
+      "slug": "last_assembly",
+      "display_name": "Last Assembly",
+      "write_key": "hs-265f21a3be123dcd64fe3db5d70a02bf0f26682d73da1fb5"
+    },
+    {
+      "folder": "master_thief",
+      "slug": "master_thief",
+      "display_name": "Master Thief",
+      "write_key": "hs-e73e8c7ec1a0be7a7572f03d4f414e7d4b5b162eb7970fd4"
+    },
+    {
+      "folder": "mirexis",
+      "slug": "mirexis",
+      "display_name": "Mirexis",
+      "write_key": "hs-3fdf50b7c28e8969d455cb52e42e43c335c2464498b2ef31"
+    },
+    {
+      "folder": "monsterhall",
+      "slug": "monsterhall",
+      "display_name": "Monsterhall",
+      "write_key": "hs-4709b3f3c4c5321b5fb8bb8f8ab960956aa8ec9c9c1e7758"
+    },
+    {
+      "folder": "mytherra",
+      "slug": "mytherra",
+      "display_name": "Mytherra",
+      "write_key": "hs-efb37aec5bc42ef840428b678cc4dc0fcdeeeaa0e2b5e50b"
+    },
+    {
+      "folder": "nanite_swarm",
+      "slug": "nanite_swarm",
+      "display_name": "Nanite Swarm",
+      "write_key": "hs-4d834c1faf2b070c8a1b96212a7216689a01c08d3c60c8b2"
+    },
+    {
+      "folder": "nightmare_shift",
+      "slug": "nightmare_shift",
+      "display_name": "Nightmare Shift",
+      "write_key": "hs-8b22404da07e2cd5b4cb2d7b230e38214a0bca7016297bde"
+    },
+    {
+      "folder": "occupational_hazard",
+      "slug": "occupational_hazard",
+      "display_name": "Occupational Hazard",
+      "write_key": "hs-9a2f5f74bfce9e7999d7bc5389ee897b8d5fa7bb5a5f15b5"
+    },
+    {
+      "folder": "planet_trader",
+      "slug": "planet_trader",
+      "display_name": "Terraforming Co.",
+      "write_key": "hs-20b6fe80ba4ab06907ea689dc930d4f4f74aa042dbc613b2"
+    },
+    {
+      "folder": "planetfall_engineer",
+      "slug": "planetfall_engineer",
+      "display_name": "Planetfall Engineer",
+      "write_key": "hs-403d018507683b202d90b6af24a32fcd3084ce729fae66c4"
+    },
+    {
+      "folder": "realmseed",
+      "slug": "realmseed",
+      "display_name": "Realmseed",
+      "write_key": "hs-431e37a0c29871a96c273e0a267b92122b8bceb6e947d0a0"
+    },
+    {
+      "folder": "salvage_captain",
+      "slug": "salvage_captain",
+      "display_name": "SALVAGE CAPTAIN",
+      "write_key": "hs-0dd89660e604668413253764650d8546548fc124174530b7"
+    },
+    {
+      "folder": "scrapyard",
+      "slug": "scrapyard",
+      "display_name": "Scrapyard Planet",
+      "write_key": "hs-39ef7e01c46c4c0299200a52c03577be7442967c418e9c0e"
+    },
+    {
+      "folder": "sentience",
+      "slug": "sentience",
+      "display_name": "Sentience",
+      "write_key": "hs-e371021322375b4f7edc3c770182382804125eef87386820"
+    },
+    {
+      "folder": "stellar_legacy",
+      "slug": "stellar_legacy",
+      "display_name": "Stellar Legacy",
+      "write_key": "hs-cefab250c13ecfabf6cae21d3e93b4abfad7bbb4671f4f96"
+    },
+    {
+      "folder": "tarrowyn",
+      "slug": "tarrowyn",
+      "display_name": "The Years of Tarrowyn",
+      "write_key": "hs-5ca9dccc512ec2119e73db6d464130d851cf3cd6fb8d596b"
+    },
+    {
+      "folder": "tb_realms",
+      "slug": "tb_realms",
+      "display_name": "Tradeborn Realms",
+      "write_key": "hs-25edaa623b61a8d5d48e6d51834078fd0995fc4b937c7920"
+    },
+    {
+      "folder": "the_enchanters_ledger",
+      "slug": "the_enchanters_ledger_rust",
+      "display_name": "The Enchanter's Ledger (Rust)",
+      "write_key": "hs-ac6cb4a11473b4b8df139569bea23820fc2fd6aa61f263ec"
+    },
+    {
+      "folder": "tiny_necromancer",
+      "slug": "tiny_necromancer",
+      "display_name": "Tiny Necromancer",
+      "write_key": "hs-f8a4fabb4ac39412cd4be54e87895342013c2e28b8057b75"
+    },
+    {
+      "folder": "toybox",
+      "slug": "toybox",
+      "display_name": "Toybox After Hours: Closing Shift",
+      "write_key": "hs-5118bc173c1cc8a2afdc60931728d8c59e90681e19c8a5d6"
+    },
+    {
+      "folder": "until_you_return",
+      "slug": "until_you_return",
+      "display_name": "Until You Return",
+      "write_key": "hs-ced355dde7746675be4f0815db8274c91fa5bb6cdecf4dca"
+    },
+    {
+      "folder": "world_machine",
+      "slug": "world_machine",
+      "display_name": "THE WORLD MACHINE",
+      "write_key": "hs-dd02fbcbd1dcd253bb27a727463a174e813a861cff1b4666"
+    }
+  ]
+}

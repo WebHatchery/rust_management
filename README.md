@@ -38,6 +38,18 @@ standards into game projects.
 The scripts at the RustGames workspace root are forwarding wrappers. Their
 implementations live here unless a document says otherwise.
 
+## Hatchery Signals registry
+
+[The Rust analytics registry](docs/analytics-registry.json) records each game's
+workspace folder, live Hatchery Signals slug, and build intake key. Use the
+registry slug as the game's analytics identifier and the shared `endpoint` as
+the intake URL. The Rust edition of The Enchanter's Ledger uses
+`the_enchanters_ledger_rust` to keep its telemetry separate from the Godot remake.
+
+Registration prepares the build settings. Each game needs to configure its
+analytics client and opt in at build time before it can send events. If an intake
+key rotates, update the registry file and the game's release settings together.
+
 ## Publish games with production drift
 
 Run from this directory or the RustGames workspace root:
