@@ -46,6 +46,42 @@ body.viewport-game .game-container {
     box-shadow: none;
 }
 
+#gameplay-privacy {
+    margin: 0.5rem 0;
+    color: var(--text-main);
+}
+
+#gameplay-privacy summary {
+    cursor: pointer;
+}
+
+#gameplay-privacy a {
+    color: var(--accent-color);
+}
+
+body.viewport-game #gameplay-privacy {
+    position: fixed;
+    z-index: 2;
+    top: env(safe-area-inset-top, 0px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    margin: 0;
+    padding: 0 0.75rem;
+    background: var(--bg-panel);
+    border-radius: 0 0 0.5rem 0.5rem;
+}
+
+body.viewport-game #gameplay-privacy summary {
+    min-height: 44px;
+    align-content: center;
+}
+
+body.viewport-game #gameplay-privacy[open] {
+    padding-bottom: 0.75rem;
+}
+
 body {
     margin: 0;
     padding: 0;

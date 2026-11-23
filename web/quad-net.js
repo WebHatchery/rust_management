@@ -24,6 +24,8 @@ register_plugin = function (importObject) {
     importObject.env.http_make_request = http_make_request;
     importObject.env.http_try_recv = http_try_recv;
     importObject.env.analytics_random_id = analytics_random_id;
+    importObject.env.analytics_host_flags = analytics_host_flags;
+    importObject.env.analytics_foreground = analytics_foreground;
 }
 
 miniquad_add_plugin({ register_plugin, on_init, version: 1, name: "quad_net" });
@@ -85,6 +87,34 @@ function analytics_random_id() {
     const bytes = globalThis.crypto?.getRandomValues(new Uint8Array(16));
     const id = bytes ? Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('') : '';
     return js_object(id);
+}
+
+function analytics_host_flags() {
+    const url = new URL(window.location.href);
+    const configure = url.searchParams.get("analytics") === "settings";
+    const disabled = url.searchParams.get("analytics") === "off";
+    const notice = document.getElementById("gameplay-privacy");
+    const link = document.getElementById("gameplay-privacy-settings");
+    if (notice && link) {
+        const settings = new URL(url);
+        settings.searchParams.set("analytics", "settings");
+        link.href = settings.href;
+        notice.hidden = false;
+    }
+    if (configure) {
+        url.searchParams.delete("analytics");
+        try {
+            history.replaceState(history.state, "", url);
+        } catch {
+            // A sandboxed host may allow play while restricting history changes.
+        }
+    }
+    return Number(configure) | (Number(disabled) << 1)
+        | (Number(document.body.dataset.platform === "itch") << 2);
+}
+
+function analytics_foreground() {
+    return document.visibilityState === "visible" && document.hasFocus();
 }
 
 function http_try_recv(cid) {

@@ -46,9 +46,11 @@ registry slug as the game's analytics identifier and the shared `endpoint` as
 the intake URL. The Rust edition of The Enchanter's Ledger uses
 `the_enchanters_ledger_rust` to keep its telemetry separate from the Godot remake.
 
-Registration prepares the build settings. Each game needs to configure its
-analytics client and opt in at build time before it can send events. If an intake
-key rotates, update the registry file and the game's release settings together.
+Registered projects embed their own `analytics.json` and use the shared
+client. Players choose whether to share analytics. If an intake key rotates,
+update the registry and the game's configuration together. See the
+[analytics integration guide](docs/ANALYTICS_INTEGRATION.md) for the event
+policy, distribution tags, and local verification.
 
 ## Publish games with production drift
 
