@@ -5,7 +5,8 @@
 // browser. Inert for games that never call it — like the clipboard bridge, it
 // only *adds* functions to the import object.
 //
-// Provenance: verbatim from quad-net 0.1.2 (`js/quad-net.js`). Depends on the
+// Based on quad-net 0.1.2 (`js/quad-net.js`), with support for all successful
+// HTTP statuses and an entropy helper for telemetry IDs. Depends on the
 // globals from mq_js_bundle.js (`miniquad_add_plugin`) and sapp_jsutils.js
 // (`consume_js_object` / `js_object`), so it must load AFTER both and BEFORE the
 // wasm `load()` call (miniquad wires registered plugins into the import object
@@ -22,6 +23,7 @@ register_plugin = function (importObject) {
 
     importObject.env.http_make_request = http_make_request;
     importObject.env.http_try_recv = http_try_recv;
+    importObject.env.analytics_random_id = analytics_random_id;
 }
 
 miniquad_add_plugin({ register_plugin, on_init, version: 1, name: "quad_net" });
@@ -79,10 +81,16 @@ function ws_try_recv() {
 var uid = 0;
 var ongoing_requests = {};
 
+function analytics_random_id() {
+    const bytes = globalThis.crypto?.getRandomValues(new Uint8Array(16));
+    const id = bytes ? Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('') : '';
+    return js_object(id);
+}
+
 function http_try_recv(cid) {
     if (ongoing_requests[cid] != undefined && ongoing_requests[cid] != null) {
         var data = ongoing_requests[cid];
-        ongoing_requests[cid] = null;
+        delete ongoing_requests[cid];
         return js_object(data);
     }
     return -1;
@@ -116,7 +124,7 @@ function http_make_request(scheme, url, body, headers) {
         xhr.setRequestHeader(header, headers_obj[header]);
     }
     xhr.onload = function (e) {
-        if (this.status == 200) {
+        if (this.status >= 200 && this.status < 300) {
             var uInt8Array = new Uint8Array(this.response);
 
             ongoing_requests[cid] = uInt8Array;
