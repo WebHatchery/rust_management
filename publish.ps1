@@ -2802,7 +2802,7 @@ function Publish-RustGameProject {
     $buildWebGL = -not $WindowsOnly -and -not $DeployOnly
 
     $dotEnvConfig = Import-DotEnvFile $EnvFile
-    $previewRoot = Get-ConfigValue $dotEnvConfig "PREVIEW_ROOT" "\\wsl.localhost\Ubuntu\home\kalai\dev"
+    $previewRoot = Get-ConfigValue $dotEnvConfig "PREVIEW_ROOT" "E:\xampp\htdocs"
     $productionRoot = Get-ConfigValue $dotEnvConfig "PRODUCTION_ROOT" "D:\WebHatcheryProduction"
     $deployRoot = $(if ($Production) { $productionRoot } else { $previewRoot })
     $environmentLabel = $(if ($Production) { "Production" } else { "Preview" })
