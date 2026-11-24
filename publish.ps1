@@ -1545,7 +1545,9 @@ function Update-RustGamesCatalogIndex {
         if ($null -eq $game.playUrl -or [string]::IsNullOrWhiteSpace([string]$game.playUrl)) {
             Set-CatalogField -Target $game -FieldName "playUrl" -FieldValue $playUrl
         }
-        if ($null -eq $game.downloadUrl -or [string]::IsNullOrWhiteSpace([string]$game.downloadUrl)) {
+        $currentDownloadUrl = [string]$game.downloadUrl
+        $generatedDownloadPattern = "^$([regex]::Escape($targetSlug))/[^/]+_windows\.zip$"
+        if ([string]::IsNullOrWhiteSpace($currentDownloadUrl) -or $currentDownloadUrl -match $generatedDownloadPattern) {
             Set-CatalogField -Target $game -FieldName "downloadUrl" -FieldValue $downloadUrl
         }
         if ($hasThumbnail) {
