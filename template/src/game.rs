@@ -30,7 +30,6 @@ pub struct Game {
     settings: GameSettings,
     debug: DebugOverlay,
     action_scroll: ScrollArea,
-    paused: bool,
     frame_dt: f32,
     save_exists: bool,
     save_slots: Vec<String>,
@@ -56,14 +55,13 @@ impl Game {
         let session = GameSession::new(&data.config);
         let camera = CameraTransform::new(Vec2::ZERO, 1.0).expect("valid initial camera");
 
-        let settings = GameSettings::load(&data.config.game_name);
+        let settings = macroquad_toolkit::menu::settings();
         let mut debug = DebugOverlay::new();
         debug.visible = settings.show_fps;
         let mut game = Self {
             settings,
             debug,
             action_scroll: ScrollArea::new(),
-            paused: false,
             frame_dt: 0.0,
             data,
             session,
@@ -79,19 +77,33 @@ impl Game {
         game
     }
 
+    /// React to the shared Escape menu. The template opens straight into
+    /// play, so it has no title for Exit to Menu.
+    pub fn handle_menu(&mut self, event: macroquad_toolkit::menu::MenuEvent) {
+        use macroquad_toolkit::menu::MenuEvent;
+        match event {
+            MenuEvent::SettingsApplied(settings) => {
+                self.debug.visible = settings.show_fps;
+                self.settings = settings;
+            }
+            MenuEvent::Action("save") => self.events.push(UiAction::Save),
+            MenuEvent::Action("load") => self.events.push(UiAction::Load),
+            MenuEvent::ExitToMenu | MenuEvent::Action(_) => {}
+        }
+    }
+
     pub fn begin_capture_scene(&mut self, scene: &str) {
         self.session = GameSession::new(&self.data.config);
         self.notifications.clear();
         self.events.drain().for_each(drop);
         self.action_scroll = ScrollArea::new();
-        self.paused = false;
         self.debug.visible = false;
         self.save_exists = false;
         self.save_slots.clear();
         self.apply_action(UiAction::ResetCamera);
         match scene {
             "gameplay" => {}
-            "paused" => self.paused = true,
+            "paused" => macroquad_toolkit::menu::open(),
             "scrolled" => self.action_scroll.set_offset(88.0),
             "zoomed" => {
                 self.apply_action(UiAction::ZoomCamera(1));
@@ -106,10 +118,8 @@ impl Game {
         self.debug.record_frame(dt);
         self.notifications.update(dt);
 
+        // Escape opens the shared menu, which also pauses this update.
         let input = InputState::capture();
-        if input.escape_pressed {
-            self.events.push(UiAction::TogglePause);
-        }
         if input.space_pressed {
             if let Some(action) = self.data.ordered_actions().first() {
                 self.events.push(UiAction::RunAction(action.id.clone()));
@@ -163,9 +173,7 @@ impl Game {
             CameraBounds::new(vec2(-240.0, -160.0), vec2(240.0, 160.0)),
             CameraBoundsPolicy::TargetInside,
         );
-        if !self.paused {
-            self.session.update_energy(&self.data.config, dt);
-        }
+        self.session.update_energy(&self.data.config, dt);
     }
 
     pub fn draw(&mut self) {
@@ -179,7 +187,6 @@ impl Game {
             save_slots: &self.save_slots,
             loaded_assets: self.assets.len(),
             camera: self.camera,
-            paused: self.paused,
             show_stats: self.debug.visible,
             dt: self.frame_dt,
             ui: &virtual_ui,
@@ -202,10 +209,11 @@ impl Game {
 
     fn apply_action(&mut self, action: UiAction) {
         match action {
-            UiAction::TogglePause => self.paused = !self.paused,
+            UiAction::OpenMenu => macroquad_toolkit::menu::open(),
             UiAction::ToggleStats => {
                 self.debug.toggle();
                 self.settings.show_fps = self.debug.visible;
+                macroquad_toolkit::menu::replace_settings(self.settings.clone());
                 if let Err(err) = self.settings.save(&self.data.config.game_name) {
                     self.notifications
                         .warning(format!("Settings save failed: {err}"));
@@ -229,7 +237,6 @@ impl Game {
             }
             UiAction::NewGame => {
                 self.session = GameSession::new(&self.data.config);
-                self.paused = false;
                 self.action_scroll.set_offset(0.0);
                 self.apply_action(UiAction::ResetCamera);
                 self.notifications.info("Started a fresh template session");
@@ -247,9 +254,6 @@ impl Game {
     }
 
     fn run_data_action(&mut self, action_id: &str) {
-        if self.paused {
-            return;
-        }
         let Some(action) = self.data.actions.get(action_id) else {
             self.notifications
                 .warning(format!("Unknown action: {}", action_id));

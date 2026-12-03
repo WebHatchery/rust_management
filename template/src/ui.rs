@@ -16,7 +16,8 @@ pub const LOGICAL_HEIGHT: f32 = 720.0;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum UiAction {
     NewGame,
-    TogglePause,
+    /// Open the shared Escape menu (Resume, Settings, Exit Game).
+    OpenMenu,
     ToggleStats,
     PanCamera(i32, i32),
     ZoomCamera(i32),
@@ -35,7 +36,6 @@ pub struct UiContext<'a> {
     pub save_slots: &'a [String],
     pub loaded_assets: usize,
     pub camera: CameraTransform,
-    pub paused: bool,
     pub dt: f32,
     pub show_stats: bool,
     pub ui: &'a VirtualUi,
@@ -245,7 +245,7 @@ fn draw_control_panel(
             && draw_action_card(
                 rect,
                 action,
-                !ctx.paused && ctx.session.can_run_action(action),
+                ctx.session.can_run_action(action),
                 card_pointer,
             )
         {
@@ -418,11 +418,7 @@ fn draw_footer(ctx: &UiContext<'_>, pointer: Pointer, actions: &mut Vec<UiAction
         dark::TEXT_DIM,
     );
     for (index, label, action) in [
-        (
-            0,
-            if ctx.paused { "Resume" } else { "Pause" },
-            UiAction::TogglePause,
-        ),
+        (0, "Menu", UiAction::OpenMenu),
         (
             1,
             if ctx.show_stats {

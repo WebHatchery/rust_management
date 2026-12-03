@@ -20,6 +20,7 @@ A collection of common utilities for Macroquad game development, extracted from 
 - **Form widgets**: toggle, checkbox, slider, stepper, segmented bar, keycap
 - **Scroll & tabs**: `ScrollArea` with drawn scrollbar, tab bars / nav columns
 - **Settings**: shared `GameSettings` (volume groups, fullscreen, UI scale) with persistence
+- **Shared menu**: Escape menu (Resume, Settings, game actions, Exit to Menu, Exit Game) and the shared settings page every game uses
 - **Achievements**: unlock registry that serializes into saves
 - **Debug overlay**: toggleable smoothed FPS/frame-time panel
 - **Raster**: CPU pixel drawing onto `Image` (primitives, Bresenham, seeded noise)
@@ -426,6 +427,10 @@ draw_corner_marks(panel_rect, gold);            // standalone decorations
 
 ### Settings (`settings` module)
 
+With the shared menu installed, read settings from `menu::settings()` and
+`MenuEvent::SettingsApplied`; the menu loads, applies and saves them.
+Direct use, for tools without the menu:
+
 ```rust
 use macroquad_toolkit::settings::GameSettings;
 
@@ -434,6 +439,55 @@ settings.apply_display();                            // fullscreen + UI text sca
 sound.play_sfx(Sfx::Hit, settings.effective_sfx_volume());
 settings.save("my_game").ok();
 ```
+
+### Shared menu (`menu` module)
+
+Every game uses the shared Escape menu and settings page instead of its own
+pause or settings screens. Install it once, wrap each frame, and hand its
+events back to the game:
+
+```rust
+use macroquad_toolkit::menu::{self, MenuEvent, PauseAction};
+use macroquad_toolkit::settings::SettingsFeatures;
+
+// Volume rows are always shown; opt into the rest.
+let settings = menu::install("my_game", SettingsFeatures {
+    fullscreen: true,
+    ..Default::default()
+});
+menu::set_pause_actions(&[PauseAction { id: "save", label: "Save Game" }]); // in play only
+menu::set_menu_actions(&[PauseAction { id: "options", label: "Game Options" }]); // always
+
+fn frame(game: &mut Game, dt: f32) {
+    menu::set_in_game(game.in_game()); // offers Exit to Menu while true
+    if menu::begin_frame() {           // false while the menu is open
+        game.update(dt);
+        game.draw();
+        menu::end_frame();
+    }
+    while let Some(event) = menu::take_event() {
+        match event {
+            MenuEvent::SettingsApplied(s) => game.apply_settings(s),
+            MenuEvent::ExitToMenu => game.return_to_title(),
+            MenuEvent::Action("save") => game.save(),
+            MenuEvent::Action(_) => {}
+        }
+    }
+}
+```
+
+- Escape opens the menu by default. A game that has its own dialog open
+  claims Escape first with `if dialog_open && menu::take_escape() { close }`.
+- Title screens get **Settings** (`menu::open_settings()`) and **Exit Game**
+  (`menu::quit_game()`, which also works on the web page). A visible Menu or
+  Pause button calls `menu::open()`.
+- `menu::settings()` reads the committed settings; `menu::replace_settings`
+  records a change the game made itself (an F3 FPS hotkey).
+- Keep game-only options (camera, accessibility, rules) on a small Options
+  panel reached through `set_menu_actions`; volume and display belong on the
+  shared page.
+- Capture runs: call `set_fullscreen(false)` when `capture::capture_requested`
+  is true, and stage pause scenes with `menu::open()`.
 
 ### Achievements (`achievements` module)
 
