@@ -121,6 +121,24 @@ var storage_plugin = {
                 return false;
             }
         };
+
+        // Exit Game (macroquad_toolkit::menu::quit_game). A page cannot close
+        // itself, so leave play mode and go back to the games list. Inside an
+        // embed (itch.io iframe) navigating would strand the player in a frame,
+        // so there we only leave fullscreen.
+        importObject.env.page_exit_extern = function() {
+            try {
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+                document.body.classList.remove('game-playing');
+                if (window.top === window.self) {
+                    window.location.href = '../';
+                }
+            } catch (e) {
+                console.error("page exit failed:", e);
+            }
+        };
     }
 };
 
