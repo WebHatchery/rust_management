@@ -90,26 +90,11 @@ function analytics_random_id() {
 }
 
 function analytics_host_flags() {
+    // Bit 0 once asked the game to show an analytics choice screen; there is
+    // no such screen now. Bit 1 disables collection, bit 2 tags itch hosting.
     const url = new URL(window.location.href);
-    const configure = url.searchParams.get("analytics") === "settings";
     const disabled = url.searchParams.get("analytics") === "off";
-    const notice = document.getElementById("gameplay-privacy");
-    const link = document.getElementById("gameplay-privacy-settings");
-    if (notice && link) {
-        const settings = new URL(url);
-        settings.searchParams.set("analytics", "settings");
-        link.href = settings.href;
-        notice.hidden = false;
-    }
-    if (configure) {
-        url.searchParams.delete("analytics");
-        try {
-            history.replaceState(history.state, "", url);
-        } catch {
-            // A sandboxed host may allow play while restricting history changes.
-        }
-    }
-    return Number(configure) | (Number(disabled) << 1)
+    return (Number(disabled) << 1)
         | (Number(document.body.dataset.platform === "itch") << 2);
 }
 

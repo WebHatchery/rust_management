@@ -45,11 +45,9 @@ milestone events.
 
 ## Gameplay privacy
 
-Collection starts after the player makes a choice. The prompt and web page
-explain what is shared. Use **Gameplay privacy** on the web page or relaunch
-with `--analytics-settings` on Windows to change the setting. Web launches
-with `?analytics=off` and native launches with `--no-analytics` or `--no-save`
-skip collection. Choosing to keep analytics off clears pending reports.
+Games show no analytics prompt or screen, and collection is on by default.
+Web launches with `?analytics=off` and
+native launches with `--no-analytics` or `--no-save` skip collection.
 
 Windows defaults to the `webhatchery` distribution tag. Set
 `WEBHATCHERY_ANALYTICS_SOURCE` before compiling a native build for a different
@@ -60,7 +58,7 @@ has no source override.
 
 Use the pooled launcher for Windows and WebAssembly checks. Use the shared
 web shell and its current `quad-net.js` bridge for browser checks and release
-packaging. Exercise consent, decline, settings reload, active and paused state,
+packaging. Exercise default collection, `?analytics=off`, active and paused state,
 and any run boundaries against a mocked intake or an approved test endpoint.
 The analytics client's existing contract tests cover payload validation,
 durable events, retries and opt-out storage. Publish only when authorized.
