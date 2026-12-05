@@ -29,4 +29,5 @@ The parent is a Cargo workspace of independently versioned games and toolkit.
 | Web shell, browser bridges, game page schema | [web/README.md](web/README.md); generated pages come from `web/index.template.html` and `game_page.json` |
 | Runtime assets / packaging | [docs/asset-registry.md](docs/asset-registry.md) |
 | Capture integration | [docs/screenshot_capture_harness_guide.md](docs/screenshot_capture_harness_guide.md) |
+| Steam store, pricing, demo, or localization | [Steam regional publishing and localization](docs/steam-regional-publishing.md) |
 | itch.io release | [docs/onboarding/04_PUBLISHING.md](docs/onboarding/04_PUBLISHING.md) and [docs/itch-publishing-lessons.md](docs/itch-publishing-lessons.md) |

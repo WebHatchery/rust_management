@@ -123,6 +123,12 @@ publishing the catalog:
 - capture/controls are touch-capable; and
 - a preview publish passes before production or FTP is attempted.
 
+## Steam releases
+
+For Steam storefront work, see [Steam regional publishing and localization](../steam-regional-publishing.md).
+That guide covers language support, regional price decisions and creator permissions;
+the WebHatchery and itch.io commands on this page are not Steam upload commands.
+
 ## itch.io releases
 
 itch.io publishing is a separate, explicit workflow. Read the complete

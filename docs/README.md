@@ -39,6 +39,7 @@ These live here for the whole catalog but are **not** synced into each game — 
 - `CARGO_WORKSPACE.md` - build pool, canonical configuration, caches, and dependency policy.
 - `COMMIT_STYLE.md` — git commit message conventions for the Rust games (Mytherra as the exemplar).
 - `GDD_TEMPLATE.md` — starting structure for a new game's design document.
+- [Steam regional publishing and localization](steam-regional-publishing.md) - regional pricing, store copy, creator terms, and game language QA.
 - `itch-publishing-lessons.md` — reusable lessons and checklist for publishing Rust games to itch.io.
 - `screenshot_capture_harness_guide.md` — wiring headless UI screenshot capture into a game.
 
