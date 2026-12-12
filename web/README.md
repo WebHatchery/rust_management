@@ -13,7 +13,7 @@ they never loaded `storage.js` at all).
 |---|---|
 | `index.template.html` | The single page shell. `{{PLACEHOLDER}}` tokens are substituted by `publish.ps1`. |
 | `storage.js` | Canonical localStorage bridge for `macroquad-toolkit` persistence. Deployed to `shared-assets/runtime/storage.js` and shared by every game. |
-| `quad-net.js` | HTTP and WebSocket bridge, plus Hatchery Signals entropy, focus and host settings. |
+| `quad-net.js` | HTTP and WebSocket bridge, plus Hatchery Signals entropy, focus and host settings, and muting a hidden tab when the player chose **Mute in background**. |
 | `clipboard.js` | Canonical `clipboard_write_text_extern` bridge (copy-to-clipboard, with a fallback panel when the browser blocks it). Inert for games that never call it. |
 
 `mq_js_bundle.js` is copied from the exact Macroquad version resolved in the

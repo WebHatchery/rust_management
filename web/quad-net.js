@@ -26,6 +26,7 @@ register_plugin = function (importObject) {
     importObject.env.analytics_random_id = analytics_random_id;
     importObject.env.analytics_host_flags = analytics_host_flags;
     importObject.env.analytics_foreground = analytics_foreground;
+    importObject.env.audio_mute_when_hidden = audio_mute_when_hidden;
 }
 
 miniquad_add_plugin({ register_plugin, on_init, version: 1, name: "quad_net" });
@@ -101,6 +102,28 @@ function analytics_host_flags() {
 function analytics_foreground() {
     return document.visibilityState === "visible" && document.hasFocus();
 }
+
+// A hidden tab runs no game frames, so the page itself has to silence it.
+// `audio_context` belongs to Macroquad's bundle and exists once audio starts.
+var mute_hidden_audio = false;
+var suspended_hidden_audio = false;
+
+function audio_mute_when_hidden(enabled) {
+    mute_hidden_audio = !!enabled;
+}
+
+document.addEventListener("visibilitychange", function () {
+    if (typeof audio_context === "undefined" || audio_context == null) return;
+    if (document.visibilityState === "hidden") {
+        if (mute_hidden_audio && audio_context.state === "running") {
+            suspended_hidden_audio = true;
+            audio_context.suspend();
+        }
+    } else if (suspended_hidden_audio) {
+        suspended_hidden_audio = false;
+        audio_context.resume();
+    }
+});
 
 function http_try_recv(cid) {
     if (ongoing_requests[cid] != undefined && ongoing_requests[cid] != null) {
