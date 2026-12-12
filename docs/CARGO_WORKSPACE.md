@@ -129,8 +129,10 @@ manifest changes in their own repositories. Shared WASM linker flags stay in
 
 Install with `winget install --id Mozilla.sccache --exact --scope user`.
 The pool discovers it on PATH (including a newly updated user PATH), enables it
-only for the lease, disables Rust incremental compilation for cache eligibility,
-and defaults its cache limit to 10 GB. If missing, it warns and uses ordinary
+only for the lease, and defaults its cache limit to 10 GB. Development and capture
+builds keep Rust incremental compilation on, so an edit recompiles only what it
+affects; sccache still serves registry dependencies. Publishing turns incremental
+off so sccache can also cache local crates. If missing, it warns and uses ordinary
 compilation. Existing custom compiler wrappers are replaced only inside a lease.
 Use `sccache --show-stats` to inspect effectiveness. The Cargo invocation helper
 passes slot paths through CLI configuration during compilation; sccache 0.17

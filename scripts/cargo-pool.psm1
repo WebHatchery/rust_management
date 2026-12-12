@@ -140,7 +140,15 @@ function Enter-RustGameBuildPool {
         }
         if ($policy.sccache -and $cache) {
             $env:RUSTC_WRAPPER = $cache.Source
-            $env:CARGO_INCREMENTAL = '0'
+            # Publishing compiles from clean inputs, which sccache can reuse. Everyday
+            # builds change local crates, where incremental saves far more; sccache
+            # passes those crates through and still serves registry dependencies.
+            # Unset, the dev profile's own default turns incremental on.
+            if ($Purpose -eq 'publish') {
+                $env:CARGO_INCREMENTAL = '0'
+            } else {
+                Remove-Item Env:CARGO_INCREMENTAL -ErrorAction SilentlyContinue
+            }
             if (-not $env:SCCACHE_CACHE_SIZE) { $env:SCCACHE_CACHE_SIZE = $policy.sccache_cache_size }
         } elseif ($policy.sccache) {
             Write-Warning 'sccache is not installed; this lease uses ordinary Cargo compilation. See docs/CARGO_WORKSPACE.md.'
