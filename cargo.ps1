@@ -18,7 +18,9 @@ $separator = [Array]::IndexOf($cargoArguments, '--')
 if ($cargoArguments[0] -eq 'clippy' -and $separator -lt 0 -and @($cargoArguments | Where-Object { $_ -match '^-[ADWF](.*)$' }).Count) {
     throw "PowerShell consumes bare -- for scripts. Use '--' before compiler flags, for example clippy '--' -D warnings."
 }
-$buildArguments = if ($separator -ge 0) { @($cargoArguments | Select-Object -First $separator) } else { $cargoArguments }
+# Keep the outer @(): an if-expression unrolls a one-item array, and splatting the
+# resulting string would pass it letter by letter.
+$buildArguments = @(if ($separator -ge 0) { $cargoArguments | Select-Object -First $separator } else { $cargoArguments })
 if (@($buildArguments | Where-Object { $_ -match '^--(target-dir|config)(=|$)' }).Count) {
     throw 'The pool owns target-dir and configuration. Put shared options in workspace configuration.'
 }
@@ -36,7 +38,7 @@ $code = 1
 try {
     $lease = Enter-RustGameBuildPool -ProjectRoot $projectRoot
     if ($cargoArguments[0] -in @('run', 'r')) {
-        $runArguments = if ($separator -ge 0) { @($cargoArguments | Select-Object -Skip ($separator + 1)) } else { @() }
+        $runArguments = @(if ($separator -ge 0) { $cargoArguments | Select-Object -Skip ($separator + 1) })
         $compileArguments = @('build', '--message-format=json-render-diagnostics') + @($buildArguments | Select-Object -Skip 1)
         $executables = @(Invoke-RustGameCargo -Arguments $compileArguments | ForEach-Object {
             $message = $_ | ConvertFrom-Json
