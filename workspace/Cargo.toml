@@ -70,3 +70,7 @@ opt-level = 3
 [profile.release.package.finallanding]
 opt-level = "s"
 codegen-units = 1
+
+# Kestrum draws its land at load; "z" takes about 1.5 times as long to do it.
+[profile.release.package.kestrum]
+opt-level = "s"
