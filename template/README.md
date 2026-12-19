@@ -76,7 +76,7 @@ adds none by default ([testing policy](CODE_STANDARDS.md#11-testing-policy)).
    controls. The publisher derives the Project Roost slug globally as
    `rust_<your_game_dir>` and generates `index.html` from this file and the
    shared web template; do not create a hand-maintained game `index.html`.
-9. Add a root-level 16:9 `catalog_thumbnail.png` showing the title/menu screen.
+9. Add a root-level 1920x1080 `catalog_thumbnail.png` showing the title/menu screen.
 10. Update the capture prefix/scenes in `scripts/capture_ui.ps1` if the package
     name and environment-variable prefix differ.
 11. If the game has an itch.io page, update `itch.json` with its owner/game

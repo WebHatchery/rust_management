@@ -70,8 +70,8 @@ use macroquad_toolkit::capture;
 
 fn window_conf() -> Conf {
     // Reads PREFIX_WINDOW_WIDTH/HEIGHT overrides and disables high_dpi while
-    // capturing, so screenshots are pixel-aligned with the logical layout.
-    capture::capture_window_conf("PREFIX", "My Game", 1280, 720)
+    // capturing. Use 1920x1080 for standard output even with a smaller logical UI.
+    capture::capture_window_conf("PREFIX", "My Game", 1920, 1080)
 }
 
 #[macroquad::main(window_conf)]

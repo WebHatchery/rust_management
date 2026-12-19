@@ -71,7 +71,7 @@ credentials in its local credential store, never in `itch.json` or a script.
 - `python find_large_rs_files.py [root_dir] [--min-lines 500]` — audits `.rs` files approaching/over the size limit.
 - `.\push_all.ps1 [-Owner <org>] [-DryRun]` — pushes `master` of every workspace git repo (games, `macroquad-toolkit`, `rust_management`) to `origin`. A repo with no origin gets a private GitHub repo `<Owner>/<folder>` (default `WebHatchery`; `_rust` suffix if the name is taken). Skips repos not on `master`; never commits, only reports uncommitted changes.
 - `.\check-loops.ps1 [-ArmedOnly]` — lists which live Claude Code sessions have an armed `/loop`, and in which game directory. Loop state is session-scoped (`CronList` only sees the current session; a self-paced `/loop` exposes nothing at all), so this reconstructs it from `~/.claude/sessions` plus each session's transcript. Read-only.
-- `.\capture-title-screenshots.ps1 -Publish` — refreshes each game's title-screen capture into `catalog_thumbnail.png`.
+- `.\capture-title-screenshots.ps1 -Publish` — defaults to 1920x1080 and checks the PNG dimensions before writing each title-screen capture to `catalog_thumbnail.png`.
 - `..\macroquad-toolkit\scripts\capture_ui.ps1 -Scenes <scene1,scene2>` (run from inside a game dir) — builds the game and captures headless UI screenshots per scene for visual verification; derives package/exe/env-prefix from `cargo metadata`, so no arguments needed beyond `-Scenes` (pass `-Prefix` if the game's env-var prefix differs from its package name, e.g. `carriage_run` → `CARRIAGE`).
 
 ## Architecture

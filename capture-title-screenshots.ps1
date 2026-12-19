@@ -1,8 +1,8 @@
 param(
     [switch]$Publish = $false,
     [int]$WaitSeconds = 12,
-    [int]$Width = 1280,
-    [int]$Height = 720,
+    [int]$Width = 1920,
+    [int]$Height = 1080,
     [string]$OutputDir = "title_screeshots",
     [string]$ProjectThumbnailName = "catalog_thumbnail.png",
     [string]$PreviewRoot = "E:\xampp\htdocs\games",
@@ -215,14 +215,20 @@ async function capture(job) {
     format: "png",
     captureBeyondViewport: false,
   });
-  await fs.writeFile(job.output, Buffer.from(screenshot.data, "base64"));
-
   try {
     await send("Page.close");
   } catch {}
   try {
     ws.close();
   } catch {}
+
+  const png = Buffer.from(screenshot.data, "base64");
+  const actualWidth = png.readUInt32BE(16);
+  const actualHeight = png.readUInt32BE(20);
+  if (actualWidth !== width || actualHeight !== height) {
+    throw new Error(`${job.name} returned ${actualWidth}x${actualHeight}, expected ${width}x${height}`);
+  }
+  await fs.writeFile(job.output, png);
 
   return {
     name: job.name,
@@ -243,6 +249,7 @@ async function capture(job) {
     try {
       results.push(await capture(job));
     } catch (error) {
+      process.exitCode = 1;
       results.push({
         name: job.name,
         url: job.url,

@@ -177,7 +177,7 @@ see `rust_management/web/README.md` for schema and shared runtime behavior.
 
 ### Catalog Thumbnail
 
-Keep a 16:9 title/menu PNG at `catalog_thumbnail.png`, deployed to
+Keep a 1920x1080 title/menu PNG at `catalog_thumbnail.png`, deployed to
 `<game_slug>/catalog_thumbnail.png`. The catalog uses a title-banner fallback
 until a capture exists. `capture-title-screenshots.ps1 -Publish` refreshes title
 captures across games; use only for an authorized catalog-wide refresh.

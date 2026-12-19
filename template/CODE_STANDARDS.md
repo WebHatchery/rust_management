@@ -218,7 +218,7 @@ title, WASM name, controls, page copy, canvas behavior, and Project Roost slug
 in `game_page.json`; change the shared template only for catalog-wide behavior.
 
 ### 8.5 Catalog Thumbnail
-Each published game should keep `catalog_thumbnail.png` in the project root. Use a 16:9 title-screen or main-menu capture. The shared publisher deploys the file as `<game_slug>/catalog_thumbnail.png`, and the WebHatchery games catalog uses that stable path for card thumbnails.
+Each published game should keep `catalog_thumbnail.png` in the project root. Use a 1920x1080 title-screen or main-menu capture. Refresh it when the title artwork changes and verify the PNG dimensions. The logical UI size and previous thumbnail dimensions do not determine the output size. The shared publisher deploys the file as `<game_slug>/catalog_thumbnail.png`, and the WebHatchery games catalog uses that stable path for card thumbnails.
 
 ## 9. Comments & Documentation
 
