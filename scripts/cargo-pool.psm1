@@ -183,7 +183,10 @@ function Invoke-RustGameCargo {
     # Metadata still sees the lease environment outside this call.
     $targetEnv = $env:CARGO_TARGET_DIR
     $buildEnv = $env:CARGO_BUILD_BUILD_DIR
-    $path = $script:activeLease.TargetDir | ConvertTo-Json -Compress
+    # Cargo parses --config values as TOML. Use a TOML literal string so
+    # Windows path separators are not treated as escapes and PowerShell does
+    # not strip the quotes around a JSON-encoded value when invoking cargo.
+    $path = "'$( $script:activeLease.TargetDir )'"
     try {
         Remove-Item Env:CARGO_TARGET_DIR, Env:CARGO_BUILD_BUILD_DIR -ErrorAction SilentlyContinue
         & cargo --config "build.target-dir=$path" --config "build.build-dir=$path" @Arguments
